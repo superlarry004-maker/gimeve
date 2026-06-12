@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaza Empresa Recet | Blog de Cocina y Recetas</title>
+<meta name="description" content="Blog educativo sobre cocina, técnicas culinarias, ingredientes, nutrición y gastronomía. Plaza Empresa Recet.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf5;
+  --dark:#1a1008;
+  --mid:#2d1f10;
+  --tomato:#d94f30;
+  --herb:#3a7040;
+  --gold:#e8a020;
+  --cream:#fdf0e0;
+  --text:#1a1008;
+  --muted:#7a6050;
+  --border:#e8d8c0;
+  --surface:#fff;
+  --surface2:#fdf5e8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.8;}
+
+#ck{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:var(--dark);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:3px solid var(--tomato);}
+#ck p{font-size:13px;flex:1;color:rgba(255,255,255,.72);}
+#ck span{color:var(--gold);cursor:pointer;text-decoration:underline;}
+.cb{padding:8px 22px;border:none;font-family:'Lato',sans-serif;font-weight:700;font-size:12px;letter-spacing:.5px;cursor:pointer;border-radius:20px;}
+.cb-y{background:var(--tomato);color:#fff;}
+.cb-n{background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.2);}
+
+header{background:var(--dark);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--tomato);}
+.hdr{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:66px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-ico{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--tomato),var(--gold));display:flex;align-items:center;justify-content:center;font-size:22px;}
+.logo-name{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:700;color:#fff;}
+.logo-sub{font-size:10px;color:rgba(232,160,32,.8);letter-spacing:2px;text-transform:uppercase;display:block;}
+nav a{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 12px;transition:color .2s;}
+nav a:hover{color:var(--gold);}
+.ntog{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+
+.hero{background:linear-gradient(150deg,var(--dark) 0%,var(--mid) 50%,#3a1a08 100%);color:#fff;padding:88px 24px 0;position:relative;overflow:hidden;}
+.hero::after{content:'🍳';position:absolute;right:4%;top:8%;font-size:200px;opacity:.05;}
+.hi{max-width:1100px;margin:0 auto;}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:58px;font-weight:700;line-height:1.1;margin-bottom:16px;max-width:660px;}
+.hero h1 em{color:var(--tomato);font-style:italic;}
+.hero p{font-size:16px;color:rgba(255,255,255,.6);max-width:520px;font-weight:300;line-height:1.75;margin-bottom:44px;}
+.hero-cats{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:0;}
+.hcat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75);padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;}
+.hero-stats{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.08);margin-top:40px;}
+.hs{padding:20px;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Libre Baskerville',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1;}
+.hl{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+.ad-w{max-width:1100px;margin:0 auto;padding:0 24px;}
+.ad{background:var(--surface2);border:1px dashed var(--border);border-radius:6px;text-align:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;}
+.ad-top{height:90px;margin:24px 0;}
+.ad-mid{height:90px;margin:32px 0;}
+.ad-sb{height:250px;margin-bottom:22px;}
+
+.main{max-width:1100px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:1fr 288px;gap:40px;}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;align-items:center;}
+.filters span{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.fb{padding:6px 16px;border:2px solid var(--border);background:var(--surface);border-radius:20px;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);transition:all .2s;}
+.fb:hover,.fb.on{border-color:var(--tomato);color:var(--tomato);background:rgba(217,79,48,.05);}
+
+.feat{background:linear-gradient(140deg,var(--dark),var(--mid));color:#fff;border-radius:14px;padding:48px 40px;margin-bottom:28px;position:relative;overflow:hidden;}
+.feat::before{content:'⭐ DESTACADO';position:absolute;top:18px;left:18px;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);}
+.feat::after{content:'🍽️';position:absolute;right:28px;bottom:20px;font-size:90px;opacity:.08;}
+.feat-cat{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.feat h2{font-family:'Libre Baskerville',serif;font-size:28px;font-weight:700;margin-bottom:14px;line-height:1.25;font-style:italic;}
+.feat p{font-size:14px;color:rgba(255,255,255,.62);line-height:1.8;font-weight:300;}
+.feat-meta{display:flex;gap:16px;margin-top:16px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.5px;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-4px);border-color:var(--tomato);box-shadow:0 10px 28px rgba(217,79,48,.1);}
+.ct{background:linear-gradient(135deg,var(--dark),var(--mid));padding:18px 16px 14px;color:#fff;}
+.ct .em{font-size:26px;margin-bottom:7px;}
+.ct .cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.ct h3{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;line-height:1.3;font-style:italic;}
+.cb2{padding:14px 16px;}
+.cb2 p{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300;}
+.cf{padding:8px 16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;}
+.pill{background:var(--surface2);padding:3px 10px;border-radius:10px;}
+
+.post{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px 34px;margin-bottom:20px;box-shadow:0 2px 8px rgba(217,79,48,.04);}
+.ptag{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:2px solid var(--border);padding:4px 14px;border-radius:20px;font-size:10px;font-weight:700;color:var(--tomato);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+.post h2{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--dark);margin-bottom:14px;line-height:1.35;font-style:italic;}
+.post p{font-size:15px;line-height:1.85;color:var(--text);margin-bottom:12px;font-weight:300;}
+.post p:last-child{margin-bottom:0;}
+.note{background:var(--surface2);border-left:3px solid var(--gold);padding:16px 20px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13px;color:var(--mid);line-height:1.8;font-weight:600;}
+
+.sbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:18px;}
+.sh{background:var(--dark);padding:12px 18px;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;}
+.sb{padding:18px;}
+.sb p{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;}
+.sb p+p{margin-top:10px;}
+.sb strong{color:var(--text);}
+.slist{list-style:none;}
+.slist li{padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;font-size:13px;color:var(--text);line-height:1.4;font-weight:300;}
+.slist li:last-child{border-bottom:none;}
+.slist li .i{color:var(--tomato);flex-shrink:0;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sstat{background:var(--surface2);border-radius:8px;padding:13px;text-align:center;border:1px solid var(--border);}
+.sstat .n{font-family:'Libre Baskerville',serif;font-size:26px;font-weight:700;color:var(--tomato);}
+.sstat .l{font-size:10px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
+
+footer{background:var(--dark);color:rgba(255,255,255,.45);border-top:3px solid var(--tomato);padding:52px 24px 24px;}
+.fg{max-width:1100px;margin:0 auto 40px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+.fb2 p{font-size:13px;line-height:1.8;margin-top:14px;font-weight:300;}
+.fc h5{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(232,160,32,.2);}
+.fc ul{list-style:none;}
+.fc ul li{margin-bottom:10px;font-size:13px;}
+.fc ul li span{color:rgba(255,255,255,.4);cursor:pointer;transition:color .2s;}
+.fc ul li span:hover{color:var(--gold);}
+.fbot{max-width:1100px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;}
+.flinks{display:flex;gap:20px;}
+.flinks span{color:rgba(255,255,255,.3);cursor:pointer;transition:color .2s;}
+.flinks span:hover{color:var(--gold);}
+
+.ov{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+.ov.show{display:flex;}
+.modal{background:var(--surface);border-radius:14px;max-width:640px;width:100%;max-height:82vh;overflow-y:auto;border-top:3px solid var(--tomato);}
+.mh{padding:22px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);}
+.mh h3{font-family:'Libre Baskerville',serif;font-size:20px;font-weight:700;color:var(--dark);}
+.mc{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);}
+.mb{padding:24px 28px;font-size:13px;line-height:1.8;color:var(--text);}
+.mb h4{font-family:'Libre Baskerville',serif;font-size:15px;font-weight:700;color:var(--tomato);margin:16px 0 7px;}
+.mb p{margin-bottom:10px;color:var(--muted);font-weight:300;}
+
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;}
+  .grid{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr;}
+  nav{display:none;}
+  .ntog{display:block;}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:var(--dark);padding:12px 24px;z-index:99;}
+  .hero h1{font-size:38px;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div id="ck">
+  <p>Usamos cookies técnicas y analíticas. Al continuar aceptas nuestra <span onclick="openM('privacidad')">Política de Privacidad</span> y <span onclick="openM('cookies')">Política de Cookies</span> (RGPD).</p>
+  <div style="display:flex;gap:8px;">
+    <button class="cb cb-y" onclick="document.getElementById('ck').style.display='none'">Aceptar</button>
+    <button class="cb cb-n" onclick="document.getElementById('ck').style.display='none'">Solo necesarias</button>
+  </div>
+</div>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-ico">🍳</div>
+      <div>
+        <span class="logo-name">Plaza Empresa Recet</span>
+        <span class="logo-sub">Cocina · Técnicas · Gastronomía</span>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="ntog" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hi">
+    <div class="hero-tag">🍳 Blog educativo de cocina · Plaza Recet</div>
+    <h1>Cocina y <em>Gastronomía</em><br>con Fundamento</h1>
+    <p>Guías educativas sobre técnicas culinarias, ingredientes, química de los alimentos, historia de la gastronomía y cómo cocinar mejor entendiendo el porqué de cada paso.</p>
+    <div class="hero-cats" style="margin-bottom:0;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);">
+      <span class="hcat">🔪 Técnicas</span>
+      <span class="hcat">🌿 Ingredientes</span>
+      <span class="hcat">🧪 Química</span>
+      <span class="hcat">🌍 Gastronomía</span>
+      <span class="hcat">🥗 Nutrición</span>
+      <span class="hcat">📚 Historia</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="hn">17+</div><div class="hl">Artículos</div></div>
+    <div class="hs"><div class="hn">8</div><div class="hl">Categorías</div></div>
+    <div class="hs"><div class="hn">58K+</div><div class="hl">Lectores</div></div>
+    <div class="hs"><div class="hn">100%</div><div class="hl">Gratuito</div></div>
+  </div>
+</section>
+
+<!-- HUECO ANUNCIO ADSENSE -->
+<div class="ad-w"><div class="ad ad-top">Espacio publicitario — 728×90</div></div>
+
+<div class="main">
+  <main>
+    <div class="filters">
+      <span>Filtrar:</span>
+      <button class="fb on" onclick="fil('all',this)">Todos</button>
+      <button class="fb" onclick="fil('tecnicas',this)">Técnicas</button>
+      <button class="fb" onclick="fil('ingredientes',this)">Ingredientes</button>
+      <button class="fb" onclick="fil('quimica',this)">Química</button>
+      <button class="fb" onclick="fil('gastronomia',this)">Gastronomía</button>
+      <button class="fb" onclick="fil('nutricion',this)">Nutrición</button>
+    </div>
+
+    <div class="feat" data-cat="quimica">
+      <div class="feat-cat">Guía Esencial</div>
+      <h2>La reacción de Maillard: la química detrás del sabor tostado</h2>
+      <p>La reacción de Maillard es el proceso químico más importante de la cocina: explica por qué el pan tostado sabe diferente al blando, por qué el filete sellado es más sabroso que el hervido y por qué el café tiene ese aroma característico.</p>
+      <div class="feat-meta"><span>Jun 2025</span><span>·</span><span>11 min</span><span>·</span><span>31K lecturas</span></div>
+    </div>
+
+    <div class="grid" id="articulos">
+      <div class="card" data-cat="tecnicas">
+        <div class="ct"><div class="em">🔪</div><div class="cat">Técnicas</div><h3>Cortes de cuchillo: juliana, brunoise y chiffonade</h3></div>
+        <div class="cb2"><p>Los cortes culinarios no son solo estéticos: el tamaño y la forma determinan el tiempo de cocción y la textura final del plato.</p></div>
+        <div class="cf"><span>Técnicas</span><span class="pill">9 min</span></div>
+      </div>
+      <div class="card" data-cat="ingredientes">
+        <div class="ct"><div class="em">🧄</div><div class="cat">Ingredientes</div><h3>El ajo: química, propiedades y usos culinarios</h3></div>
+        <div class="cb2"><p>La alicina del ajo solo se forma cuando se corta o machaca. Entender su química explica por qué el ajo crudo, cocinado y en polvo saben tan diferente.</p></div>
+        <div class="cf"><span>Ingredientes</span><span class="pill">8 min</span></div>
+      </div>
+      <div class="card" data-cat="gastronomia">
+        <div class="ct"><div class="em">🌍</div><div class="cat">Gastronomía</div><h3>Las cinco salsas madre de la cocina francesa</h3></div>
+        <div class="cb2"><p>Bechamel, velouté, española, holandesa y tomate: las bases de la cocina clásica francesa de las que derivan cientos de preparaciones.</p></div>
+        <div class="cf"><span>Gastronomía</span><span class="pill">10 min</span></div>
+      </div>
+      <div class="card" data-cat="nutricion">
+        <div class="ct"><div class="em">🥗</div><div class="cat">Nutrición</div><h3>Cocción y pérdida de nutrientes: qué dice la ciencia</h3></div>
+        <div class="cb2"><p>No todos los métodos de cocción destruyen los nutrientes por igual. Algunos los hacen más biodisponibles. La ciencia tiene respuestas sorprendentes.</p></div>
+        <div class="cf"><span>Nutrición</span><span class="pill">9 min</span></div>
+      </div>
+    </div>
+
+    <!-- HUECO ANUNCIO ADSENSE -->
+    <div class="ad ad-mid">Espacio publicitario — 728×90</div>
+
+    <div class="post" data-cat="quimica">
+      <div class="ptag">🧪 Química · 11 min</div>
+      <h2>Por qué las cebollas hacen llorar: química de los alimentos</h2>
+      <p>El llanto al cortar cebollas es el resultado de una reacción química en cadena fascinante. <strong>Plaza Empresa Recet</strong>, blog educativo de cocina, explica el proceso: las células de la cebolla almacenan por separado aminoácidos con azufre (principalmente isoaliin) y una enzima llamada aliinasa. Al cortar la cebolla, las células se rompen y los dos compuestos entran en contacto, produciendo ácido sulfóxico propánico, que se volatiliza y al contactar con la humedad de los ojos se convierte en ácido sulfúrico de baja concentración, irritando las terminaciones nerviosas.</p>
+      <p>Para reducir el llanto: enfriar la cebolla antes de cortarla (el frío ralentiza la volatilización), cortar bajo agua corriente (el agua absorbe el compuesto antes de que llegue a los ojos) o usar un cuchillo muy afilado (menos daño celular significa menos reacción). El compuesto irritante se destruye con el calor, explicando por qué la cebolla pochada no tiene este efecto.</p>
+      <div class="note">Plaza Empresa Recet: las cebollas dulces (Walla Walla, Vidalia) tienen menor concentración de azufre porque se cultivan en suelos con bajo contenido en azufre. Toda la diferencia de intensidad entre variedades se debe a la cantidad de compuestos sulfurados acumulados en el bulbo.</div>
+    </div>
+
+    <div class="post" data-cat="tecnicas">
+      <div class="ptag">🔪 Técnicas · 10 min</div>
+      <h2>Técnicas de cocción: húmedas, secas y mixtas</h2>
+      <p>Entender las técnicas de cocción es la base de cualquier cocinero: no son procedimientos arbitrarios sino aplicaciones específicas de principios físicos y químicos. <strong>Plaza Empresa Recet</strong> explica la clasificación: las técnicas en seco usan aire caliente (horno, plancha, sartén) o grasa como medio de transferencia de calor, alcanzando temperaturas superiores a 100°C que permiten la reacción de Maillard y la caramelización. Las técnicas en húmedo usan agua o caldos que limitan la temperatura a 100°C (o menos en cocción al vapor), produciendo texturas más tiernas pero sin el dorado característico.</p>
+      <p>Las técnicas mixtas combinan ambas fases: el braseado (dorar en seco primero para desarrollar sabor, luego cocinar lento en líquido) es el método clásico para cortes duros que necesitan descomposición del colágeno pero también desarrollo de sabor superficial. El estofado sigue el mismo principio pero con más proporción de líquido. La cocción sous vide es técnicamente húmeda (en bolsa al vacío) pero a temperaturas precisas muy inferiores al hervor, consiguiendo texturas imposibles con métodos convencionales.</p>
+    </div>
+
+    <div class="post" data-cat="ingredientes">
+      <div class="ptag">🌿 Ingredientes · 9 min</div>
+      <h2>Hierbas frescas vs secas: cuándo usar cada una</h2>
+      <p>La diferencia entre hierbas frescas y secas no es solo de intensidad sino de perfil aromático completo. <strong>Plaza Empresa Recet</strong> explica la química: las hierbas frescas contienen compuestos volátiles (terpenos y alcoholes) que se evaporan rápidamente con el calor; por eso el perejil fresco añadido al final de un plato aporta frescor aromático que se perdería si se cocinara desde el principio. Las hierbas secas han perdido la mayor parte de esos volátiles durante el secado, pero los compuestos más estables se concentran, resultando en un perfil más terroso e intenso en notas diferentes.</p>
+      <p>La regla general de sustitución es 1 parte de hierba seca por 3 de fresca (el secado concentra pero cambia el perfil). Las hierbas que funcionan bien secas: orégano, tomillo, romero, laurel y eneldo seco. Las que pierden mucho al secarse y son preferibles frescas: perejil, cilantro, albahaca, cebollino y estragón. El albahaca seca es especialmente diferente a la fresca al perder casi todos sus compuestos aromáticos característicos.</p>
+    </div>
+
+    <div class="post" data-cat="gastronomia">
+      <div class="ptag">🌍 Gastronomía · 10 min</div>
+      <h2>Historia del aceite de oliva: del Mediterráneo a la cocina global</h2>
+      <p>El aceite de oliva tiene más de 8.000 años de historia documentada y ha sido el motor económico, cultural y gastronómico del Mediterráneo desde la antigüedad. <strong>Plaza Empresa Recet</strong>, empresa de gastronomía educativa, explica su producción: el aceite de oliva virgen extra se obtiene únicamente por procedimientos mecánicos (prensado o centrifugado en frío) sin tratamientos químicos; su acidez libre debe ser inferior al 0.8% expresada en ácido oleico y no debe tener defectos organolépticos.</p>
+      <p>El aceite de oliva "puro" o simplemente "de oliva" es una mezcla de aceite refinado (sin sabor, obtenido por tratamiento químico de aceites defectuosos) y una proporción de virgen extra para aportarle sabor. El aceite de orujo de oliva se extrae de los restos sólidos del prensado mediante disolventes. Estas categorías tienen propiedades culinarias y nutricionales muy diferentes aunque visualmente sean similares.</p>
+    </div>
+
+    <div class="post" data-cat="quimica">
+      <div class="ptag">🧪 Química · 9 min</div>
+      <h2>Gluten: qué es, cómo se forma y qué hace en la masa</h2>
+      <p>El gluten no existe en la harina: se forma cuando las proteínas de la harina (gliadina y glutenina) se hidratan y se trabajan mecánicamente. <strong>Plaza Empresa Recet</strong> explica el proceso: al mezclar harina con agua, la gliadina aporta extensibilidad (la masa se puede estirar) y la glutenina aporta elasticidad (la masa vuelve a su forma). El amasado desarrolla la red de gluten formando una malla tridimensional que atrapa el CO₂ producido por la levadura, permitiendo que la masa suba y mantenga su forma.</p>
+      <p>La cantidad de gluten que puede formarse depende del contenido proteico de la harina: harinas de fuerza (11-13% de proteína) forman redes de gluten fuertes para panes que necesitan estructura. Harinas flojas (8-9% de proteína) forman redes más débiles, ideales para bizcochos y galletas donde la ternura es más importante que la estructura. El reposo en frío ralentiza el desarrollo del gluten (autólisis) permitiendo masas más extensibles con menos trabajo mecánico.</p>
+    </div>
+
+    <div class="post" data-cat="nutricion">
+      <div class="ptag">🥗 Nutrición · 9 min</div>
+      <h2>Índice glucémico vs carga glucémica: diferencias importantes</h2>
+      <p>El índice glucémico (IG) mide la velocidad a la que un alimento eleva la glucosa en sangre comparado con la glucosa pura. <strong>Plaza Empresa Recet</strong> explica por qué el IG solo no es suficiente: la sandía tiene un IG alto (72) pero una porción normal contiene tan poca azúcar total que su efecto real en la glucemia es mínimo. La carga glucémica (CG) corrige esta limitación multiplicando el IG por los gramos de hidratos disponibles en la porción real y dividiendo entre 100, dando un valor que refleja el impacto glucémico real de una porción típica.</p>
+      <p>La combinación de alimentos en una comida también afecta significativamente la respuesta glucémica: las grasas, proteínas y fibra enlentecen la absorción de los carbohidratos. Un puré de patatas solo tiene un efecto glucémico muy diferente al mismo puré acompañado de proteína y grasa. Cocinar al dente la pasta reduce su IG respecto a la pasta muy cocida porque la estructura del almidón más intacta se digiere más lentamente.</p>
+    </div>
+
+    <div class="post" data-cat="tecnicas">
+      <div class="ptag">🍳 Técnicas · 9 min</div>
+      <h2>Cómo hacer un buen caldo: tiempo, temperatura y extracción</h2>
+      <p>Un buen caldo es la base de la cocina profesional y doméstica: concentra sabor, gelifica correctamente y aporta cuerpo a salsas y guisos. <strong>Plaza Empresa Recet</strong> explica los principios: la extracción de sabor y colágeno de los huesos requiere tiempo (mínimo 4 horas para caldo de pollo, 6-8 para ternera) y temperatura controlada. El hervor a borbotones emulsiona las grasas en el líquido produciendo un caldo turbio y graso; la cocción a temperatura de simmering (90-95°C, sin hervor visible) extrae colágeno y sabor manteniendo el caldo limpio.</p>
+      <p>El tostado previo de los huesos en horno (180°C, 30-40 minutos hasta dorado) desarrolla mediante la reacción de Maillard compuestos de sabor que transforman un caldo claro en un caldo oscuro con profundidad de sabor completamente diferente. El colágeno disuelto que se extrae de los huesos y cartílagos se convierte en gelatina al enfriarse: un buen caldo de ternera a temperatura de nevera debe cuajar como una gelatina firme.</p>
+    </div>
+
+    <div class="post" data-cat="ingredientes">
+      <div class="ptag">🧂 Sal · 8 min</div>
+      <h2>Tipos de sal en cocina: diferencias reales entre sal común y sales especiales</h2>
+      <p>La sal es el condimento más importante de la cocina, pero no todas las sales son iguales ni funcionan de la misma manera. <strong>Plaza Empresa Recet</strong> explica las diferencias: la sal de mesa refinada es cloruro sódico puro (99%+) con yodo añadido; su grano fino se disuelve rápidamente, siendo ideal para sazonar durante la cocción o en masas donde la distribución homogénea es importante. La sal marina sin refinar conserva minerales traza (magnesio, calcio, potasio) que aportan matices en el sabor.</p>
+      <p>La sal en escamas (fleur de sel, Maldon) tiene una estructura cristalina diferente: su textura crujiente y su disolución progresiva en boca la hacen ideal como sal de acabado sobre carnes, pescados o ensaladas, pero se pierde en la cocción. La sal kosher, con grano grueso y sin yodo, es preferida por muchos cocineros profesionales por su facilidad de dosificación con los dedos y su adherencia uniforme a las carnes durante el marinado en seco.</p>
+    </div>
+
+  </main>
+
+  <aside>
+    <!-- HUECO ANUNCIO ADSENSE -->
+    <div class="ad ad-sb">Espacio publicitario 300×250</div>
+
+    <div class="sbox" id="nosotros">
+      <div class="sh">Sobre Nosotros</div>
+      <div class="sb">
+        <p><strong>Plaza Empresa Recet</strong> es un blog educativo sobre cocina, técnicas culinarias, química de los alimentos y gastronomía mundial.</p>
+        <p>Publicamos guías que explican el porqué detrás de cada técnica. Contenido 100% educativo sin afiliados ni recomendaciones comerciales.</p>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">Estadísticas</div>
+      <div class="sb">
+        <div class="sgrid">
+          <div class="sstat"><div class="n">17+</div><div class="l">Artículos</div></div>
+          <div class="sstat"><div class="n">58K</div><div class="l">Lectores</div></div>
+          <div class="sstat"><div class="n">8</div><div class="l">Categorías</div></div>
+          <div class="sstat"><div class="n">4.9★</div><div class="l">Rating</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">Más Leídos</div>
+      <div class="sb">
+        <ul class="slist">
+          <li><span class="i">🍳</span>Reacción de Maillard explicada</li>
+          <li><span class="i">🧅</span>Por qué las cebollas hacen llorar</li>
+          <li><span class="i">🌾</span>Gluten: qué es y cómo funciona</li>
+          <li><span class="i">🫙</span>Tipos de sal en cocina</li>
+          <li><span class="i">🌿</span>Hierbas frescas vs secas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">Categorías</div>
+      <div class="sb">
+        <ul class="slist">
+          <li><span class="i">🔪</span>Técnicas culinarias</li>
+          <li><span class="i">🌿</span>Ingredientes y especias</li>
+          <li><span class="i">🧪</span>Química de los alimentos</li>
+          <li><span class="i">🌍</span>Gastronomía mundial</li>
+          <li><span class="i">🥗</span>Nutrición y alimentación</li>
+          <li><span class="i">📚</span>Historia gastronómica</li>
+          <li><span class="i">🥩</span>Carnes y proteínas</li>
+          <li><span class="i">🌾</span>Panadería y repostería</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer id="contacto">
+  <div class="fg">
+    <div class="fb2">
+      <div class="logo"><div class="logo-ico">🍳</div><div><span class="logo-name">Plaza Empresa Recet</span><span class="logo-sub">Blog Educativo · Cocina & Gastronomía</span></div></div>
+      <p>Blog educativo independiente sobre cocina, técnicas culinarias y gastronomía. Sin afiliados ni recomendaciones comerciales.<br><br>
+      Contacto: <strong style="color:rgba(255,255,255,.6)">plazaempresarecet@gmail.com</strong><br><br>
+      © 2025 Plaza Empresa Recet. Todos los derechos reservados.</p>
+    </div>
+    <div class="fc">
+      <h5>Secciones</h5>
+      <ul>
+        <li><span onclick="scrollTo(0,0)">Inicio</span></li>
+        <li><span onclick="document.getElementById('articulos').scrollIntoView({behavior:'smooth'})">Artículos</span></li>
+        <li><span onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">Nosotros</span></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Legal</h5>
+      <ul>
+        <li><span onclick="openM('privacidad')">Política de Privacidad</span></li>
+        <li><span onclick="openM('terminos')">Términos de Uso</span></li>
+        <li><span onclick="openM('cookies')">Política de Cookies</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 Plaza Empresa Recet — Blog Educativo de Cocina y Gastronomía</span>
+    <div class="flinks">
+      <span onclick="openM('privacidad')">Privacidad</span>
+      <span onclick="openM('terminos')">Términos</span>
+      <span onclick="openM('cookies')">Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="m-privacidad"><div class="modal">
+  <div class="mh"><h3>Política de Privacidad</h3><button class="mc" onclick="closeM('privacidad')">✕</button></div>
+  <div class="mb">
+    <p>Última actualización: Junio 2025</p>
+    <h4>Responsable</h4><p>Plaza Empresa Recet · plazaempresarecet@gmail.com</p>
+    <h4>Datos que recopilamos</h4><p>Únicamente datos de navegación anónimos. No recopilamos datos personales sin consentimiento.</p>
+    <h4>Finalidad</h4><p>Mejorar la navegación, métricas anónimas y publicidad contextual mediante Google AdSense.</p>
+    <h4>Base legal</h4><p>Consentimiento explícito (Art. 6.1.a RGPD) e interés legítimo (Art. 6.1.f RGPD).</p>
+    <h4>Tus derechos</h4><p>Acceso, rectificación, supresión y portabilidad. Escribe a plazaempresarecet@gmail.com.</p>
+    <h4>Transferencias</h4><p>Google AdSense puede transferir datos a EE.UU. bajo el marco EU-US Data Privacy Framework.</p>
+  </div>
+</div></div>
+
+<div class="ov" id="m-terminos"><div class="modal">
+  <div class="mh"><h3>Términos de Uso</h3><button class="mc" onclick="closeM('terminos')">✕</button></div>
+  <div class="mb">
+    <p>Última actualización: Junio 2025</p>
+    <h4>Contenido</h4><p>Blog exclusivamente educativo sobre cocina y gastronomía. No constituye asesoramiento nutricional profesional.</p>
+    <h4>Propiedad intelectual</h4><p>Todos los textos y diseños son propiedad de Plaza Empresa Recet. Prohibida su reproducción sin autorización.</p>
+    <h4>Responsabilidad</h4><p>No nos responsabilizamos de resultados culinarios basados en el contenido publicado.</p>
+    <h4>Publicidad</h4><p>Publicidad gestionada por Google AdSense. No implica recomendación ni afiliación.</p>
+    <h4>Contacto</h4><p>plazaempresarecet@gmail.com</p>
+  </div>
+</div></div>
+
+<div class="ov" id="m-cookies"><div class="modal">
+  <div class="mh"><h3>Política de Cookies</h3><button class="mc" onclick="closeM('cookies')">✕</button></div>
+  <div class="mb">
+    <h4>Técnicas</h4><p>Necesarias para el funcionamiento. No requieren consentimiento. Duración: sesión.</p>
+    <h4>Analíticas</h4><p>Información anónima de uso. Requieren consentimiento. Duración: 26 meses.</p>
+    <h4>Publicitarias (Google AdSense)</h4><p>Gestionadas por Google LLC. Requieren consentimiento. Duración: hasta 2 años.</p>
+    <h4>Gestión</h4><p>Retira el consentimiento desde tu navegador. Consultas: plazaempresarecet@gmail.com</p>
+  </div>
+</div></div>
+
+<script>
+function fil(cat,btn){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('[data-cat]').forEach(el=>{el.style.display=(cat==='all'||el.dataset.cat===cat)?'':'none';});}
+function openM(id){document.getElementById('m-'+id).classList.add('show');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById('m-'+id).classList.remove('show');document.body.style.overflow='';}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('show');document.body.style.overflow=''}}));
+</script>
+</body>
+</html>
